@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per Giada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#05070f; --bg2:#0b1226; --ink:#e8ecf8; --mute:#8b94b3; --line:rgba(150,170,255,.16);
+  --glow:#9fb4ff; --warm:#ffcf9e; --card:rgba(18,26,52,.55);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#05070f;--ink:#e8ecf8}}
+:root[data-theme="dark"]{--bg:#05070f;--ink:#e8ecf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
+  background-image:
+    radial-gradient(900px 600px at 80% -10%,rgba(80,100,220,.25),transparent 60%),
+    radial-gradient(700px 500px at 0% 40%,rgba(120,70,200,.16),transparent 60%),
+    radial-gradient(800px 600px at 100% 90%,rgba(40,90,200,.18),transparent 60%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.15;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.9}}
+main{position:relative;z-index:1}
+section{min-height:70vh;padding:clamp(56px,10vw,110px) 22px;max-width:880px;margin:0 auto}
+.label{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);margin-bottom:22px;display:block}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.15;margin-bottom:28px}
+em{font-style:italic;color:var(--warm)}
+
+/* intro */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,9vw,4.6rem);line-height:1.1;max-width:14em;
+  animation:rise 2.2s ease both}
+.hero h1 em{display:block;margin-top:.2em}
+.hero .name{margin-top:34px;letter-spacing:.5em;font-size:.8rem;color:var(--glow);text-transform:uppercase;animation:rise 2.8s .6s ease both}
+.hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:.7rem;letter-spacing:.3em;color:var(--mute);animation:bob 2.6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes bob{50%{transform:translateY(7px);opacity:.5}}
+
+/* player */
+.player{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(12px)}
+.now{display:flex;align-items:center;gap:16px}
+.disc{width:64px;height:64px;flex:none;border-radius:50%;
+  background:radial-gradient(circle,#0b1226 0 14%,transparent 15%),conic-gradient(from 0deg,#26346b,#6d4fb0,#1a2350,#26346b);
+  border:1px solid var(--line)}
+.disc.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta b{display:block;font-weight:500;font-size:1.05rem}
+.meta span{color:var(--mute);font-size:.85rem}
+.play{margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(159,180,255,.1);color:var(--ink);font-size:1rem;cursor:pointer;transition:.3s}
+.play:hover{background:rgba(159,180,255,.25);box-shadow:0 0 22px rgba(159,180,255,.3)}
+.bar{height:3px;background:var(--line);border-radius:3px;margin:20px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glow),var(--warm));box-shadow:0 0 10px var(--glow)}
+.tracks{list-style:none;margin-top:12px}
+.tracks button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);
+  color:var(--mute);padding:15px 4px;font:inherit;font-size:.98rem;cursor:pointer;transition:.3s}
+.tracks button span{font-size:.75rem;opacity:.6;width:1.5em}
+.tracks button:hover,.tracks button.on{color:var(--ink);padding-left:12px}
+.tracks button.on{color:var(--warm)}
+.dedica{margin-top:22px;min-height:7.5em;font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.5rem);font-style:italic;line-height:1.5;color:var(--ink);border-left:2px solid var(--glow);padding-left:18px}
+.dedica.fade{animation:rise .9s ease both}
+.ext{display:inline-block;margin-top:18px;font-size:.78rem;letter-spacing:.15em;color:var(--glow);text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* tempo */
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 60px}
+.counter div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 6px;text-align:center}
+.counter b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,8vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
+.counter small{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.map{width:100%;max-width:100%;overflow:hidden}
+.map svg{width:100%;height:auto;display:block}
+.thread{stroke:url(#g);stroke-width:2;fill:none;filter:drop-shadow(0 0 6px #9fb4ff);stroke-dasharray:6 8;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-280}}
+.city{font:400 15px var(--sans);fill:var(--ink)}
+.km{font:italic 18px var(--serif);fill:var(--warm);text-anchor:middle}
+.pulse{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(4)}}
+
+/* flip cards */
+.cards{display:grid;gap:18px}
+.flip{perspective:1000px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;height:270px;width:100%;text-align:center}
+.inner{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:var(--card);backdrop-filter:blur(10px)}
+.front h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-top:8px}
+.front .n{font-size:.7rem;letter-spacing:.35em;color:var(--glow)}
+.front small{margin-top:16px;color:var(--mute);font-size:.75rem;letter-spacing:.2em}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(60,80,170,.4),rgba(18,26,52,.7));font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5}
+.flip:focus-visible,.tracks button:focus-visible,.play:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.closing{text-align:center;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.closing p{font-family:var(--serif);font-size:clamp(1.4rem,5vw,2rem);font-style:italic;max-width:20em;margin:0 auto}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}.flip{height:310px}.back{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<main>
+
+<section class="hero">
+  <h1>Certe persone restano,<em>anche a chilometri di distanza.</em></h1>
+  <p class="name">per Giada</p>
+  <span class="hint">SCORRI ↓</span>
+</section>
+
+<section>
+  <span class="label">01 · colonna sonora</span>
+  <h2>Le canzoni che mi hanno fatto <em>pensare a te</em></h2>
+  <div class="player">
+    <div class="now">
+      <div class="disc" id="disc"></div>
+      <div class="meta"><b id="tt">Scegli una canzone</b><span id="ta">Chiello</span></div>
+      <button class="play" id="play" aria-label="Play / pausa">▶</button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <ul class="tracks" id="tracks"></ul>
+    <p class="dedica" id="dedica">Tocca un titolo, e ascolta cosa ho da dirti.</p>
+    <a class="ext" href="https://open.spotify.com/search/Chiello" target="_blank" rel="noopener">ASCOLTA CHIELLO SU SPOTIFY ↗</a>
+  </div>
+</section>
+
+<section>
+  <span class="label">02 · tempo e distanza</span>
+  <h2>Da quando <em>ci siamo trovati</em></h2>
+  <div class="counter" id="counter">
+    <div><b id="d">0</b><small>giorni</small></div>
+    <div><b id="h">0</b><small>ore</small></div>
+    <div><b id="m">0</b><small>minuti</small></div>
+    <div><b id="s">0</b><small>secondi</small></div>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 600 340" role="img" aria-label="Un filo luminoso collega Vailate e Viterbo">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf9e"/><stop offset="1" stop-color="#9fb4ff"/></linearGradient>
+        <radialGradient id="o"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path id="route" class="thread" d="M90 70 C 250 40, 330 300, 510 270"/>
+      <circle cx="90" cy="70" r="5" fill="#ffcf9e"/><circle class="pulse" cx="90" cy="70" r="5" fill="#ffcf9e"/>
+      <circle cx="510" cy="270" r="5" fill="#9fb4ff"/><circle class="pulse" cx="510" cy="270" r="5" fill="#9fb4ff" style="animation-delay:1.2s"/>
+      <text class="city" x="90" y="52" text-anchor="start">Vailate</text>
+      <text class="city" x="510" y="300" text-anchor="end">Viterbo</text>
+      <text class="km" x="300" y="180">circa 390 km, ma non si sentono</text>
+      <circle r="9" fill="url(#o)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <span class="label">03 · piccole cose che non dimentico</span>
+  <h2>Quello che <em>porto con me</em></h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="closing">
+  <p>Nessuna fretta, nessuna promessa grande. Solo che qui, la porta resta aperta.</p>
+</section>
+
+</main>
+<script>
+/* ====== PERSONALIZZA QUI ====== */
+const START = new Date(2025, 11, 20, 0, 0, 0); // 20 dicembre 2025
+const TRACKS = [
+  {t:"Mulholland Drive", d:"Mi ricordo di quando ho capito che certe sere non servono parole, basta sapere che c’è qualcuno dall’altra parte. Questa canzone mi riporta a te."},
+  {t:"Mercedes", d:"Mi ha fatto crescere guardare in faccia le cose che non dicevo. Con te mi sono sentito più vero, anche solo scrivendoti."},
+  {t:"Notti blu", d:"Titolo da sostituire con la tua canzone: quella che ascolti di notte e che ti fa pensare a lei."},
+  {t:"Ancora qui", d:"Perché il tempo passa, i chilometri restano, ma certe persone no: certe persone rimangono. Tu, per esempio."}
+];
+const CARDS = [
+  {n:"I", t:"Quando c’eri", b:"Grazie per esserci stata quando tutto pesava. Non mi hai chiesto di essere diverso, e questo vale più di mille parole."},
+  {n:"II", t:"Anche da lontano", b:"Un messaggio, una voce, un “ci sono”: a volte basta questo per rimettere in piedi una giornata. Grazie davvero."},
+  {n:"III", t:"Senza pressione", b:"Non ti chiedo niente. Questo spazio è tuo, resta com’è, e se un giorno vorrai dirmi qualcosa, io ci sarò."}
+];
+/* ================================ */
+
+// stelle
+const st=document.getElementById('stars');
+for(let i=0;i<70;i++){const e=document.createElement('i');e.className='star';
+  e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';
+  e.style.animationDelay=(Math.random()*4)+'s';e.style.animationDuration=(3+Math.random()*4)+'s';
+  e.style.transform='scale('+(.5+Math.random()*1.2)+')';st.appendChild(e);}
+
+// player
+const list=document.getElementById('tracks'),ded=document.getElementById('dedica'),
+  tt=document.getElementById('tt'),disc=document.getElementById('disc'),
+  play=document.getElementById('play'),prog=document.getElementById('prog');
+let cur=-1,playing=false,pos=0;
+TRACKS.forEach((k,i)=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.innerHTML='<span>0'+(i+1)+'</span>'+k.t;
+  b.onclick=()=>{
+    cur=i;pos=0;playing=true;
+    list.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    tt.textContent=k.t;ded.textContent=k.d;ded.classList.remove('fade');void ded.offsetWidth;ded.classList.add('fade');
+    sync();
+  };
+  li.appendChild(b);list.appendChild(li);
+});
+function sync(){disc.classList.toggle('spin',playing);play.textContent=playing?'❚❚':'▶';}
+play.onclick=()=>{ if(cur<0){list.querySelector('button').click();return;} playing=!playing;sync(); };
+setInterval(()=>{ if(!playing)return; pos=(pos+.5)%100; prog.style.width=pos+'%'; },300);
+
+// contatore
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let diff=Math.max(0,Date.now()-START.getTime());
+  const days=Math.floor(diff/864e5),hrs=Math.floor(diff%864e5/36e5),mins=Math.floor(diff%36e5/6e4),secs=Math.floor(diff%6e4/1e3);
+  document.getElementById('d').textContent=days;
+  document.getElementById('h').textContent=pad(hrs);
+  document.getElementById('m').textContent=pad(mins);
+  document.getElementById('s').textContent=pad(secs);
+}
+tick();setInterval(tick,1000);
+
+// flip cards
+const cw=document.getElementById('cards');
+CARDS.forEach(c=>{
+  const b=document.createElement('button');b.className='flip';b.setAttribute('aria-label','Gira la carta: '+c.t);
+  b.innerHTML='<div class="inner"><div class="face front"><span class="n">'+c.n+'</span><h3>'+c.t+'</h3><small>TOCCA PER GIRARE</small></div><div class="face back">'+c.b+'</div></div>';
+  b.onclick=()=>b.classList.toggle('on');cw.appendChild(b);
+});
+</script>
+</body>
+</html>
